@@ -209,7 +209,7 @@ private:
    *
    * @tparam I Order of the derivative
    */
-  template <int I>
+  template <std::size_t I>
   requires (I > 0)
   class derivative {
   public:
@@ -266,7 +266,7 @@ private:
      *
      * @tparam I_ Order of the derivative
      */
-    template <int I_ = 1>
+    template <std::size_t I_ = 1>
     requires (I_ > 0)
     auto d() const noexcept
     {
@@ -385,7 +385,7 @@ public:
    *
    * @tparam I Derivative order
    */
-  template <int I = 1>
+  template <std::size_t I = 1>
   requires (I > 0)
   auto d() const noexcept
   {
@@ -419,6 +419,10 @@ natural_spline(R1&&, R2&&) -> natural_spline<
  * This class is a simplified analogue to the Python `pandas.DataFrame` and is
  * capable of holding values of multiple types in the same column. Rows and
  * columns can be indexed using labels and/or indices.
+ *
+ * @note The implementation in this program is relatively simple and may be
+ *  replaced in the future by a more dedicated implementation that supports
+ *  columns of different data types that is more performant.
  */
 class data_frame {
 public:
