@@ -103,30 +103,31 @@ CashflowGen::Options::back_stub_type(StubType type) noexcept
 }
 
 const BusinessDateFormula&
-CashflowGen::Options::start_adjustment() const noexcept
+CashflowGen::Options::accrual_adjustment() const noexcept
 {
-	return start_adj_;
+	return accrual_adj_;
 }
 
 CashflowGen::Options&
-CashflowGen::Options::start_adjustment(BusinessDateFormula adj)
+CashflowGen::Options::accrual_adjustment(BusinessDateFormula adj)
 {
-	start_adj_ = std::move(adj);
+	accrual_adj_ = std::move(adj);
 	return *this;
 }
 
-const BusinessDateFormula&
-CashflowGen::Options::end_adjustment() const noexcept
-{
-	return end_adj_;
-}
 
-CashflowGen::Options&
-CashflowGen::Options::end_adjustment(BusinessDateFormula adj)
-{
-	end_adj_ = std::move(adj);
-	return *this;
-}
+// const BusinessDateFormula&
+// CashflowGen::Options::end_adjustment() const noexcept
+// {
+// 	return end_adj_;
+// }
+
+// CashflowGen::Options&
+// CashflowGen::Options::end_adjustment(BusinessDateFormula adj)
+// {
+// 	end_adj_ = std::move(adj);
+// 	return *this;
+// }
 
 const BusinessDateFormula&
 CashflowGen::Options::pay_adjustment() const noexcept
@@ -261,8 +262,8 @@ CashflowGen::Options::calc_type(CalcType type)
 			CashflowStruct cf{};
 			cf.unadj_start_date = unadjusted_start_dates[i];
 			cf.unadj_end_date = unadjusted_end_dates[i];
-			cf.start_date = cf.unadj_start_date + opts.start_adjustment();
-			cf.end_date = cf.unadj_end_date + opts.end_adjustment();
+			cf.start_date = cf.unadj_start_date + opts.accrual_adjustment();
+			cf.end_date = cf.unadj_end_date + opts.accrual_adjustment();
 			cf.payment_date = cf.end_date + opts.pay_adjustment();
 			cf.notional = notional;
 			cf.rate = rate;
