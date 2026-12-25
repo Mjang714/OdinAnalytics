@@ -28,6 +28,32 @@
  *  is a no-op when not compiling on Windows but could be useful.
  */
 
+// product
+ // OA_DLL or OA_BUILD_PRODUCT_DLL
+#if defined(OA_DLL) || defined(OA_BUILD_PRODUCT_DLL)
+#ifndef OA_PRODUCT_DLL
+#define OA_PRODUCT_DLL
+#endif  // OA_PRODUCT_DLL
+#endif  // !defined(OA_DLL) && !defined(OA_BUILD_PRODUCT_DLL)
+// building dynamic
+#if defined(OA_DLL) || defined(OA_PRODUCT_DLL)
+// Windows
+#if defined(_WIN32)
+#if defined(OA_BUILD_PRODUCT_DLL)
+#define OA_PRODUCT_API __declspec(dllexport)
+#else
+#define OA_PRODUCT_API __declspec(dllimport)
+#endif  // !defined(OA_BUILD_PRODUCT_DLL)
+// non-Windows
+#else
+#define OA_PRODUCT_API
+#endif // !defined(_WIN32)
+// building static
+#else
+#define OA_PRODUCT_API
+#endif // !defined(OA_DLL) && !defined(OA_PRODUCT_DLL)
+
+
  // derived_time
  // OA_DLL or OA_BUILD_DERIVED_TIME_DLL implies OA_TIME_DLL
 #if defined(OA_DLL) || defined(OA_BUILD_DERIVED_TIME_DLL)
