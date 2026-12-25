@@ -29,6 +29,7 @@ add_subdirectory(dao)
 add_subdirectory(derived_time)
 add_subdirectory(helpers)
 add_subdirectory(oxl)
+add_subdirectory(product)
 add_subdirectory(static_data_cache)
 add_subdirectory(time)
 # add unit test target
