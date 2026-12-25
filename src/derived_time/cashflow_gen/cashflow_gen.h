@@ -111,22 +111,12 @@ namespace oa::derived_time {
 			/**
 			 * Return the start date adjustment.
 			 */
-			const BusinessDateFormula& start_adjustment() const noexcept;
+			const BusinessDateFormula& accrual_adjustment() const noexcept;
 
 			/**
 			 * Update the start date adjustment.
 			 */
-			Options& start_adjustment(BusinessDateFormula adj);
-
-			/**
-			 * Return the end date adjustment.
-			 */
-			const BusinessDateFormula& end_adjustment() const noexcept;
-
-			/**
-			 * Update the end date adjustment.
-			 */
-			Options& end_adjustment(BusinessDateFormula adj);
+			Options& accrual_adjustment(BusinessDateFormula adj);
 
 			/**
 			 * Return the payment date adjustment.
@@ -188,8 +178,7 @@ namespace oa::derived_time {
 			time::Date front_stub_date_;                          // front_stub date
 			StubType back_stub_type_{StubType::kNone};            // back_stub type
 			time::Date back_stub_date_;                           // back_stub date
-			BusinessDateFormula start_adj_;                       // start date adjustment
-			BusinessDateFormula end_adj_;                         // end date adjustment
+			BusinessDateFormula accrual_adj_;                     // accural date adjustment (impacts the statr and end date adjustment when needed)
 			BusinessDateFormula pay_adj_;                         // payment date adjustment
 			BusinessDateFormula fix_adj_;                         // fixing date adjustment
 		};

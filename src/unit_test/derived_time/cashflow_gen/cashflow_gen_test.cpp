@@ -144,6 +144,21 @@ namespace
 
 			};
 
+			std::vector<oa::derived_time::CashflowStruct> fixed_cf_base_accrual_adjusted{
+				{"2024-10-3","2025-7-3","2024-10-7","2025-7-8","2024-10-7","2025-7-8", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed},
+				{"2025-7-3","2026-1-3","2025-7-8","2026-1-6","2025-7-8","2026-1-6", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed},
+				{"2026-1-3","2026-7-3","2026-1-6","2026-7-7","2026-1-6","2026-7-7", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed},
+				{"2026-7-3","2027-1-3","2026-7-7","2027-1-5","2026-7-7","2027-1-5", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed },
+				{"2027-1-3","2027-7-3","2027-1-5","2027-7-7","2027-1-5","2027-7-7", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed },
+				{"2027-7-3","2028-1-3","2027-7-7","2028-1-5","2027-7-7","2028-1-5", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed },
+				{"2028-1-3","2028-7-3","2028-1-5","2028-7-6","2028-1-5","2028-7-6", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed },
+				{"2028-7-3","2029-1-3","2028-7-6","2029-1-5","2028-7-6","2029-1-5", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed },
+				{"2029-1-3","2029-7-3","2029-1-5","2029-7-6","2029-1-5","2029-7-6", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed },
+				{"2029-7-3","2030-1-3","2029-7-6","2030-1-7","2029-7-6","2030-1-7", 1000000.0, .05, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kFixed },
+				{"2029-7-3","2030-1-3","2029-7-6","2030-1-7","2029-7-6","2030-1-7", 1000000.0, 1.0, 0.0, 0, 0, 0.0, dt::Currency::kUSD, dt::CashflowType::kPrincipal }
+			};
+
+
 			static void PopulateFixedCashflows(std::vector<oa::derived_time::CashflowStruct>& cash_flows, oa::time::DayCountRule day_cnt_rule,
 				std::optional<oa::derived_time::BusinessDateFormula>  date_formula_pay = {},
 				std::optional<oa::derived_time::BusinessDateFormula> date_formula_fix = {})
@@ -281,6 +296,25 @@ namespace
 				.calc_type(oa::derived_time::CalcType::kFlat)
 		);
 		EXPECT_THAT(cashflows, ::testing::Pointwise(::testing::Eq(), fixed_cf_base_long_first));
+	}
+
+	TEST_F(CashflowGenBaseTest, CreateFixedCashflowsBckwdWithAccrualAdjustment)
+	{
+		PopulateFixedCashflows(fixed_cf_base_accrual_adjusted, day_cnt_rule);
+		auto cashflows = oa::derived_time::CashflowGen::CreateFixedCashflows(
+			stub_first_start_date,
+			mat_date,
+			oa::derived_time::Frequency::kSemiAnnual,
+			notional,
+			rate,
+			day_cnt_rule,
+			oa::derived_time::CashflowGen::Options{}
+				.date_direction(oa::derived_time::DateDirection::kBackward)
+				.front_stub_type(oa::derived_time::StubType::kLongFirst)
+				.accrual_adjustment({2, pay_calendar})
+				.calc_type(oa::derived_time::CalcType::kFlat)
+		);
+		EXPECT_THAT(cashflows, ::testing::Pointwise(::testing::Eq(), fixed_cf_base_accrual_adjusted));
 	}
 
 	TEST_F(CashflowGenBaseTest, CreateFixedCashflowsFwdTestShortLast)
