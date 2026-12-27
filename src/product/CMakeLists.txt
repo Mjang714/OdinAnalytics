@@ -4,6 +4,7 @@ cmake_minimum_required(VERSION ${CMAKE_MINIMUM_REQUIRED_VERSION})
 add_library(
     oa_product
     product_base.cpp
+    fixed_rate_bond.cpp
 )
 
 target_include_directories(

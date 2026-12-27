@@ -5,9 +5,11 @@ namespace oa::product
 {
     enum class ProductType
     {
-        kProductBase,
+        kUndefined,
         kFixedRateBond,
-        kSwap
+        kSwap,
+        kForward,
+        kCapfloor
     };
 }
 
