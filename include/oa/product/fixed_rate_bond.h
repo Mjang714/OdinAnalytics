@@ -30,13 +30,14 @@ namespace oa::product
                 const time::DayCountRule& day_count_rule,
                 const derived_time::CashflowGen::Options& params
                 );
+            std::vector<derived_time::CashflowStruct> GetCfs(void) const;
         private:
             time::Date m_start_date_, m_mat_date_, m_int_acc_date_, m_issue_date_,m_workout_date_;
 		    double m_notional_, m_rate_;
 		    time::Tenor m_reset_freq_;
             derived_time::CashflowGen::Options m_fixed_rate_cf_params_;
             std::string m_cusip_, m_isin_, m_figi, m_sedol_1;
-            std::vector<oa::derived_time::CashflowStruct> m_cf_;
+            std::vector<derived_time::CashflowStruct> m_cf_;
 		    time::DayCountRule m_day_count_rule_;
 
     };

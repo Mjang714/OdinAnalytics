@@ -3,7 +3,7 @@
 
 namespace oa::product
 {
-    enum class ProductType
+    enum class OA_PRODUCT_API ProductType
     {
         kUndefined,
         kFixedRateBond,

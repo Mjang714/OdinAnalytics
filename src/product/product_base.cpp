@@ -8,4 +8,8 @@ namespace oa::product
     {
 
     }
+
+    ProductBase::ProductBase(ProductType type) : m_prod_type(type)
+    {
+    }
 }

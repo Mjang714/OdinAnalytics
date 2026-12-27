@@ -13,6 +13,7 @@ namespace oa::product
             // pure virtual function this must be implemented in every child class
             virtual ProductType Type(void) const noexcept = 0;
             ProductBase(void);
+            ProductBase(ProductType type);
         protected:
             ProductType m_prod_type;
 
