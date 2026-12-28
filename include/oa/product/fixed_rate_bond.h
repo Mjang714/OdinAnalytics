@@ -9,6 +9,7 @@
 #include "derived_time/date_formula/business_date_formula.h"
 #include "derived_time/derived_time_enums.h"
 #include "time/date.h"
+#include "time/enums.h"
 
 #include <vector>
 
@@ -30,7 +31,14 @@ namespace oa::product
                 const time::DayCountRule& day_count_rule,
                 const derived_time::CashflowGen::Options& params
                 );
-            std::vector<derived_time::CashflowStruct> GetCfs(void) const;
+            std::vector<derived_time::CashflowStruct> GetCfs() const;
+            double AccruedInterest(const time::Date& settlement_date) const;
+            double CouponAmount(const time::Date& coupon_date) const;
+            time::Date NextCouponDate(const time::Date& date) const;
+            time::Date PreviousCouponDate(const time::Date& date) const;
+            std::vector<derived_time::CashflowStruct> RemainingCashflows(const time::Date& settlement_date) const;
+            double OutstandingNotional(const time::Date& date) const;
+
         private:
             time::Date m_start_date_, m_mat_date_, m_int_acc_date_, m_issue_date_,m_workout_date_;
 		    double m_notional_, m_rate_;
