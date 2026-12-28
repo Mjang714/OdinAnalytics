@@ -18,7 +18,7 @@ namespace oa::product
     class OA_PRODUCT_API FixedRateBond : public ProductBase
     {
         public:
-            virtual ProductType Type(void) const noexcept override;
+            virtual ProductType Type() const noexcept override;
             //feel like we should bbuild some kind of product struct to carry some optional dates. Also not dealing with the cusip, isin, bbg id
             FixedRateBond(
                 const time::Date& start_date,
@@ -32,7 +32,7 @@ namespace oa::product
                 const derived_time::CashflowGen::Options& params
                 );
             const std::vector<derived_time::CashflowStruct>& GetCfs() const;
-            //maybe we should make the settlement date otional and if it is not given default using bond convention bbased on currency and etc bbut I am not sure if that is one layer up
+            //maybe we should make the settlement date otional and if it is not given default using bond convention based on currency/calendar/and etc and etc but I am not sure if that is one layer up
             double AccruedInterest(const time::Date& settlement_date) const;
             double CouponAmount(const time::Date& coupon_date) const;
             time::Date NextCouponDate(const time::Date& date) const;

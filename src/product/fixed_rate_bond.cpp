@@ -43,7 +43,7 @@ namespace oa::product
                 );
     }
 
-    ProductType FixedRateBond::Type(void) const noexcept
+    ProductType FixedRateBond::Type() const noexcept
     {
         return m_prod_type;
     }
