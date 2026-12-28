@@ -1,8 +1,9 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
-#include "oa/testing/gtest.h"
 #include "oa/product/fixed_rate_bond.h"
+#include "oa/testing/cashflow_matchers.h"
+#include "oa/testing/gtest.h"
 
 namespace dt = oa::derived_time;
 using ::testing::ContainerEq;
@@ -67,7 +68,6 @@ namespace
 	TEST_F(FixedRateBondTest, AccruedInterest)
 	{
 		const auto bond = CreateBond();
-		const auto first_coupon = bond.GetCfs().front();
 
 		EXPECT_NEAR(
 			bond.AccruedInterest(oa::time::Date(2026, 11, 9)),
@@ -75,12 +75,15 @@ namespace
 			1e-8);
 	}
 
-	// TEST_F(FixedRateBondTest, FIBondCashflows)
-	// {
-	// 	const auto bond = CreateBond();
-	// 	auto bond_cf = bond.GetCfs();
-	// 	EXPECT_THAT(bond_cf, ::testing::Pointwise(::testing::Eq(), fixed_cf_bond));
-	// }
+	TEST_F(FixedRateBondTest, FIBondCashflows)
+	{
+		const auto bond = CreateBond();
+		const auto bond_cf = bond.GetCfs();
+		//check to see if the number of cashflows are the same
+		ASSERT_EQ(bond_cf.size(), fixed_cf_bond.size());
+		//check the cashflows themselves match
+		EXPECT_THAT(bond_cf,::testing::Pointwise(CashflowStructEq(),fixed_cf_bond));
+	}
 
 	// TEST_F(FixedRateBondTest, CouponAmount)
 	// {
