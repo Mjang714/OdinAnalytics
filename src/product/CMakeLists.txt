@@ -27,7 +27,7 @@ if(BUILD_SHARED_LIBS)
 endif()
 target_link_libraries(
     oa_product
-        PRIVATE oa_helpers oa_static_data_cache oa_derived_time
+        PRIVATE oa_derived_time oa_helpers oa_static_data_cache
         PUBLIC oa_time
 )
 

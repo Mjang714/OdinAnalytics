@@ -9,7 +9,7 @@
 #include "derived_time/date_formula/business_date_formula.h"
 #include "derived_time/derived_time_enums.h"
 #include "time/date.h"
-#include "time/enums.h"
+#include "oa/time/enums.h"
 
 #include <vector>
 
@@ -31,7 +31,8 @@ namespace oa::product
                 const time::DayCountRule& day_count_rule,
                 const derived_time::CashflowGen::Options& params
                 );
-            std::vector<derived_time::CashflowStruct> GetCfs() const;
+            const std::vector<derived_time::CashflowStruct>& GetCfs() const;
+            //maybe we should make the settlement date otional and if it is not given default using bond convention bbased on currency and etc bbut I am not sure if that is one layer up
             double AccruedInterest(const time::Date& settlement_date) const;
             double CouponAmount(const time::Date& coupon_date) const;
             time::Date NextCouponDate(const time::Date& date) const;

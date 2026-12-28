@@ -2,7 +2,10 @@
 #include <oa/product/product_base.h>
 #include <oa/product/product_enum.h>
 
+#include <algorithm>
 #include <stdexcept>
+
+#include "time/day_count/day_counter_factory.h"
 
 namespace oa::product
 {
@@ -45,14 +48,14 @@ namespace oa::product
         return m_prod_type;
     }
 
-    std::vector<derived_time::CashflowStruct> FixedRateBond::GetCfs() const
+    const std::vector<derived_time::CashflowStruct>& FixedRateBond::GetCfs() const
     {
         return m_cf_;
     }
 
     double FixedRateBond::AccruedInterest(const time::Date& settlement_date) const
     {
-        const auto valid_cf = std::find(m_cf_.begin(), m_cf_.end(), [& settlement_date](const auto cashflow){
+        const auto valid_cf = std::find_if(m_cf_.begin(), m_cf_.end(), [&settlement_date](const auto& cashflow) {
             return cashflow.end_date > settlement_date;
         });
         // if you can't find the cashflow that hasn't settled yest then then there is no interest that accrued.

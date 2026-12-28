@@ -15,7 +15,7 @@ namespace oa::product
             ProductBase();
             ProductBase(ProductType type);
         protected:
-            ProductType m_prod_type;
+            ProductType m_prod_type{};
 
     };
 }

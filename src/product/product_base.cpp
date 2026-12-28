@@ -4,7 +4,7 @@
 namespace oa::product
 {
 
-    ProductBase::ProductBase() : m_prod_type(ProductType::kUndefined)
+    ProductBase::ProductBase() : m_prod_type{ProductType::kUndefined}
     {
 
     }
