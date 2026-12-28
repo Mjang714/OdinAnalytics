@@ -8,10 +8,6 @@ target_include_directories(
     $<BUILD_INTERFACE:${ODIN_INCLUDE_DIR}>
     $<INSTALL_INTERFACE:include>
 )
-# need Boost headers for boost::core::demangle
-# TODO: may split rtti.h macros into a separate ctti.h
-# TODO: drop use of boost::core::demangle and use abi::__cxa_demangle directly
-target_link_libraries(oa_config PRIVATE Boost::headers)
 # ensure the export macro is defined during shared build + use d suffix to
 # distinguish the debug library from the release library
 set_target_properties(
@@ -58,7 +54,7 @@ add_test(NAME oa_dumpver_help COMMAND oa_dumpver --help)
 set_tests_properties(
     oa_dumpver_h
     oa_dumpver_help PROPERTIES
-    PASS_REGULAR_EXPRESSION "Usage: oa-dumpver"
+    LABELS "oa-dumpver" PASS_REGULAR_EXPRESSION "Usage: oa-dumpver"
 )
 # -v, --version tests
 add_test(NAME oa_dumpver_v COMMAND oa_dumpver -v)
@@ -66,12 +62,13 @@ add_test(NAME oa_dumpver_version COMMAND oa_dumpver --version)
 set_tests_properties(
     oa_dumpver_v
     oa_dumpver_version PROPERTIES
-    PASS_REGULAR_EXPRESSION "${ODIN_VERSION}"
+    LABELS "oa-dumpver" PASS_REGULAR_EXPRESSION "${ODIN_VERSION}"
 )
 # test error reported if run with no arguments
 add_test(NAME oa_dumpver COMMAND oa_dumpver)
 set_tests_properties(
     oa_dumpver PROPERTIES
+    LABELS "oa-dumpver"
     PASS_REGULAR_EXPRESSION "Missing required value for FILE argument"
 )
 # check that oa-dumpver doesn't crash on incorrect file types by feeding its
@@ -80,6 +77,7 @@ add_test(
     NAME oa_dumpver_cpp_input
     COMMAND oa_dumpver "${CMAKE_CURRENT_SOURCE_DIR}/dumpver.cpp"
 )
+set_tests_properties(oa_dumpver_cpp_input PROPERTIES LABELS "oa-dumpver")
 if(WIN32)
     set_tests_properties(
         oa_dumpver_cpp_input PROPERTIES
