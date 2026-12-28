@@ -213,6 +213,25 @@ Development component into `C:\OdinAnalytics` with:
 cmake --install build_windows_x64 --prefix C:\OdinAnalytics --config Release --component Development
 ```
 
+One can verify the installed components using the `info` sub-command provided
+by `oa-config`:
+
+```shell
+C:\OdinAnalytics\bin\oa-config info
+```
+
+For example, if both Development and Runtime components of a 64-bit Windows
+build were installed into `C:\OdinAnalytics`, the following might be printed to
+standard output by the `info` sub-command:
+
+```
+OA version:       0.1.0-8978b61
+OA architecture:  64-bit
+OA compiler ABI:  MSVC C++ ABI
+OA install root:  C:\OdinAnalytics
+OA components:    Development, Runtime
+```
+
 ## Activation
 
 On Windows, the `oa-config` configuration tool provides the `activate`
