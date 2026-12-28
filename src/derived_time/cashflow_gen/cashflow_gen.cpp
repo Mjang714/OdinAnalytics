@@ -115,20 +115,6 @@ CashflowGen::Options::accrual_adjustment(BusinessDateFormula adj)
 	return *this;
 }
 
-
-// const BusinessDateFormula&
-// CashflowGen::Options::end_adjustment() const noexcept
-// {
-// 	return end_adj_;
-// }
-
-// CashflowGen::Options&
-// CashflowGen::Options::end_adjustment(BusinessDateFormula adj)
-// {
-// 	end_adj_ = std::move(adj);
-// 	return *this;
-// }
-
 const BusinessDateFormula&
 CashflowGen::Options::pay_adjustment() const noexcept
 {
