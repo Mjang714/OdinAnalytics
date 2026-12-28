@@ -232,7 +232,7 @@ OA install root:  C:\OdinAnalytics
 OA components:    Development, Runtime
 ```
 
-See the following [activation][#activation] section for details on "activating"
+See the following [activation](#activation) section for details on "activating"
 an installation.
 
 ## Activation
