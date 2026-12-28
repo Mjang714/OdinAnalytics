@@ -29,7 +29,7 @@
  */
 
 // product
- // OA_DLL or OA_BUILD_PRODUCT_DLL
+ // OA_DLL or OA_BUILD_PRODUCT_DLL implies OA_PRODUCT_DLL
 #if defined(OA_DLL) || defined(OA_BUILD_PRODUCT_DLL)
 #ifndef OA_PRODUCT_DLL
 #define OA_PRODUCT_DLL

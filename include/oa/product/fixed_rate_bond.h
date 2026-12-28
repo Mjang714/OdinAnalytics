@@ -3,12 +3,12 @@
 
 #include "oa/product/product_base.h"
 #include "oa/dllexport.h"
-#include "product_enum.h"
+#include "oa/product/product_enum.h"
 #include "derived_time/cashflow_gen/cashflow_gen.h"
 #include "derived_time/cashflow_gen/cashflow_struct.h"
 #include "derived_time/date_formula/business_date_formula.h"
 #include "derived_time/derived_time_enums.h"
-#include "time/date.h"
+#include "oa/time/date.h"
 #include "oa/time/enums.h"
 
 #include <vector>

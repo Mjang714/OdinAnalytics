@@ -9,7 +9,6 @@ add_library(
 
 target_include_directories(
     oa_product PUBLIC
-    $<BUILD_INTERFACE:${ODIN_INSTALL_DIR}>
     $<BUILD_INTERFACE:${ODIN_SOURCE_DIR}>
     $<INSTALL_INTERFACE:include>
 )
