@@ -1,10 +1,10 @@
 #ifndef UNIT_TEST_CASHFLOW_MATCHERS_H_
 #define UNIT_TEST_CASHFLOW_MATCHERS_H_
 
-#include <gtest/gtest.h>
-#include <gmock/gmock.h>
 #include <utility>
 #include <cmath>
+#include <gtest/gtest.h>
+#include <gmock/gmock.h>
 
 namespace oa::testing{
     MATCHER(CashflowStructEq, "CashflowStruct equality with floating-point tolerance")
