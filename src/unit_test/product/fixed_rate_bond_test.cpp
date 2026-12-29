@@ -55,6 +55,23 @@ namespace
 			{"2036-2-15", "2036-8-15", "2036-2-15", "2036-8-15", "2036-2-15", "2036-8-15", 1000000.0, 1.0, 1000000.00, 0, 182, 0.49726776, dt::Currency::kUSD, dt::CashflowType::kPrincipal}
 		};
 
+		std::vector<dt::CashflowStruct> fixed_cf_remaining{
+			{"2030-2-15", "2030-8-15", "2030-2-15", "2030-8-15", "2030-2-15", "2030-8-15", 1000000.0, 0.04625, 23125.00, 0, 181, 0.495890411, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2030-8-15", "2031-2-15", "2030-8-15", "2031-2-15", "2030-8-15", "2031-2-15", 1000000.0, 0.04625, 23125.00, 0, 184, 0.504109589, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2031-2-15", "2031-8-15", "2031-2-15", "2031-8-15", "2031-2-15", "2031-8-15", 1000000.0, 0.04625, 23125.00, 0, 181, 0.495890411, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2031-8-15", "2032-2-15", "2031-8-15", "2032-2-15", "2031-8-15", "2032-2-15", 1000000.0, 0.04625, 23125.00, 0, 184, 0.503772737, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2032-2-15", "2032-8-15", "2032-2-15", "2032-8-15", "2032-2-15", "2032-8-15", 1000000.0, 0.04625, 23125.00, 0, 182, 0.49726776, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2032-8-15", "2033-2-15", "2032-8-15", "2033-2-15", "2032-8-15", "2033-2-15", 1000000.0, 0.04625, 23125.00, 0, 184, 0.503069092, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2033-2-15", "2033-8-15", "2033-2-15", "2033-8-15", "2033-2-15", "2033-8-15", 1000000.0, 0.04625, 23125.00, 0, 181, 0.495890411, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2033-8-15", "2034-2-15", "2033-8-15", "2034-2-15", "2033-8-15", "2034-2-15", 1000000.0, 0.04625, 23125.00, 0, 184, 0.504109589, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2034-2-15", "2034-8-15", "2034-2-15", "2034-8-15", "2034-2-15", "2034-8-15", 1000000.0, 0.04625, 23125.00, 0, 181, 0.495890411, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2034-8-15", "2035-2-15", "2034-8-15", "2035-2-15", "2034-8-15", "2035-2-15", 1000000.0, 0.04625, 23125.00, 0, 184, 0.504109589, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2035-2-15", "2035-8-15", "2035-2-15", "2035-8-15", "2035-2-15", "2035-8-15", 1000000.0, 0.04625, 23125.00, 0, 181, 0.495890411, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2035-8-15", "2036-2-15", "2035-8-15", "2036-2-15", "2035-8-15", "2036-2-15", 1000000.0, 0.04625, 23125.00, 0, 184, 0.503772737, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2036-2-15", "2036-8-15", "2036-2-15", "2036-8-15", "2036-2-15", "2036-8-15", 1000000.0, 0.04625, 23125.00, 0, 182, 0.49726776, dt::Currency::kUSD, dt::CashflowType::kFixed},
+			{"2036-2-15", "2036-8-15", "2036-2-15", "2036-8-15", "2036-2-15", "2036-8-15", 1000000.0, 1.0, 1000000.00, 0, 182, 0.49726776, dt::Currency::kUSD, dt::CashflowType::kPrincipal}
+		};
+
 		virtual void SetUp() override
 		{
 
@@ -82,57 +99,55 @@ namespace
 		//check to see if the number of cashflows are the same
 		ASSERT_EQ(bond_cf.size(), fixed_cf_bond.size());
 		//check the cashflows themselves match
-		EXPECT_THAT(bond_cf,::testing::Pointwise(oa::testing::CashflowStructEq(),fixed_cf_bond));
+		EXPECT_THAT(bond_cf, ::testing::Pointwise(oa::testing::CashflowStructEq(), fixed_cf_bond));
 	}
 
-	// TEST_F(FixedRateBondTest, CouponAmount)
-	// {
-	// 	const auto bond = CreateBond();
-	// 	const auto expected_amount = bond.GetCfs().front().cashflow_amount;
+	TEST_F(FixedRateBondTest, OutstandingNotional)
+	{
+		const auto bond = CreateBond();
 
-	// 	EXPECT_NEAR(
-	// 		bond.CouponAmount(oa::time::Date(2027, 2, 15)),
-	// 		expected_amount,
-	// 		1e-8);
-	// }
+		EXPECT_DOUBLE_EQ(bond.OutstandingNotional(oa::time::Date(2027, 8, 15)), 1000000.0);
+		EXPECT_DOUBLE_EQ(bond.OutstandingNotional(oa::time::Date(2036, 8, 16)), 0.0);
+	}
 
-	// TEST_F(FixedRateBondTest, NextCouponDate)
-	// {
-	// 	const auto bond = CreateBond();
+	TEST_F(FixedRateBondTest, RemainingCashflows)
+	{
+		const auto bond = CreateBond();
+		const auto remaining = bond.RemainingCashflows(oa::time::Date(2030, 8, 14));
 
-	// 	EXPECT_EQ(
-	// 		bond.NextCouponDate(oa::time::Date(2027, 4, 1)),
-	// 		oa::time::Date(2027, 8, 15));
-	// }
+		ASSERT_EQ(remaining.size(), fixed_cf_remaining.size());
+		EXPECT_THAT(remaining, ::testing::Pointwise(oa::testing::CashflowStructEq(), fixed_cf_remaining));
+	}
 
-	// TEST_F(FixedRateBondTest, PreviousCouponDate)
-	// {
-	// 	const auto bond = CreateBond();
+	#if 0
+	TEST_F(FixedRateBondTest, CouponAmount)
+	{
+		const auto bond = CreateBond();
+		const auto expected_amount = bond.GetCfs().front().cashflow_amount;
 
-	// 	EXPECT_EQ(
-	// 		bond.PreviousCouponDate(oa::time::Date(2027, 4, 1)),
-	// 		oa::time::Date(2027, 2, 15));
-	// }
+		EXPECT_NEAR(
+			bond.CouponAmount(oa::time::Date(2027, 2, 15)),
+			expected_amount,
+			1e-8);
+	}
 
-	// TEST_F(FixedRateBondTest, RemainingCashflows)
-	// {
-	// 	const auto bond = CreateBond();
-	// 	const auto all_cashflows = bond.GetCfs();
-	// 	const auto remaining = bond.RemainingCashflows(oa::time::Date(2027, 2, 15));
+	TEST_F(FixedRateBondTest, NextCouponDate)
+	{
+		const auto bond = CreateBond();
 
-	// 	ASSERT_EQ(remaining.size(), all_cashflows.size() - 1);
-	// 	EXPECT_EQ(remaining.front().payment_date, oa::time::Date(2027, 8, 15));
-	// 	for (const auto& cashflow : remaining)
-	// 	{
-	// 		EXPECT_GT(cashflow.payment_date, oa::time::Date(2027, 2, 15));
-	// 	}
-	// }
+		EXPECT_EQ(
+			bond.NextCouponDate(oa::time::Date(2027, 4, 1)),
+			oa::time::Date(2027, 8, 15));
+	}
 
-	// TEST_F(FixedRateBondTest, OutstandingNotional)
-	// {
-	// 	const auto bond = CreateBond();
+	TEST_F(FixedRateBondTest, PreviousCouponDate)
+	{
+		const auto bond = CreateBond();
 
-	// 	EXPECT_DOUBLE_EQ(bond.OutstandingNotional(oa::time::Date(2027, 8, 15)), 1000000.0);
-	// 	EXPECT_DOUBLE_EQ(bond.OutstandingNotional(oa::time::Date(2036, 8, 16)), 0.0);
-	// }
+		EXPECT_EQ(
+			bond.PreviousCouponDate(oa::time::Date(2027, 4, 1)),
+			oa::time::Date(2027, 2, 15));
+	}
+
+	#endif
 } // namespace
