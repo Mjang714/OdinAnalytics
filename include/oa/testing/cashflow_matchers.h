@@ -6,7 +6,7 @@
 #include <utility>
 #include <cmath>
 
-namespace {
+namespace oa::testing{
     MATCHER(CashflowStructEq, "CashflowStruct equality with floating-point tolerance")
     {
         const auto& actual = std::get<0>(arg);

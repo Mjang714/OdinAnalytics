@@ -82,7 +82,7 @@ namespace
 		//check to see if the number of cashflows are the same
 		ASSERT_EQ(bond_cf.size(), fixed_cf_bond.size());
 		//check the cashflows themselves match
-		EXPECT_THAT(bond_cf,::testing::Pointwise(CashflowStructEq(),fixed_cf_bond));
+		EXPECT_THAT(bond_cf,::testing::Pointwise(oa::testing::CashflowStructEq(),fixed_cf_bond));
 	}
 
 	// TEST_F(FixedRateBondTest, CouponAmount)

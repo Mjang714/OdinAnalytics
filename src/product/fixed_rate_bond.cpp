@@ -1,10 +1,10 @@
-#include <oa/product/fixed_rate_bond.h>
-#include <oa/product/product_base.h>
-#include <oa/product/product_enum.h>
 
 #include <algorithm>
 #include <stdexcept>
 
+#include <oa/product/fixed_rate_bond.h>
+#include <oa/product/product_base.h>
+#include <oa/product/product_enum.h>
 #include "time/day_count/day_counter_factory.h"
 
 namespace oa::product

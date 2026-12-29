@@ -61,9 +61,9 @@ target_link_libraries(
         oa_dao
         oa_derived_time
         oa_helpers
+        oa_product
         oa_static_data_cache
         oa_time
-        oa_product
 )
 # link against oxl_api as necessary
 if(TARGET oxl_api)
