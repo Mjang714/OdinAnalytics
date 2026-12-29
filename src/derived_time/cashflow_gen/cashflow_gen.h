@@ -178,7 +178,7 @@ namespace oa::derived_time {
 			time::Date front_stub_date_;                          // front_stub date
 			StubType back_stub_type_{StubType::kNone};            // back_stub type
 			time::Date back_stub_date_;                           // back_stub date
-			BusinessDateFormula accrual_adj_;                     // accural date adjustment (impacts the statr and end date adjustment when needed)
+			BusinessDateFormula accrual_adj_;                     // accrual date adjustment (impacts the start + end date adjustment when needed)
 			BusinessDateFormula pay_adj_;                         // payment date adjustment
 			BusinessDateFormula fix_adj_;                         // fixing date adjustment
 		};
