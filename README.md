@@ -232,9 +232,9 @@ OA install root:  C:\OdinAnalytics
 OA components:    Development, Runtime
 ```
 
-See the [activation](#activation) section for details on "activating" an
+See the [activation](#activation) section for details on "activating" an Odin
 installation and the [development](#development) section for an example of Odin
-C++ development with CMake.
+C++ development with CMake via `find_package` integration.
 
 ## Activation
 
