@@ -187,6 +187,8 @@ development components, e.g. a CMake `find_package` package config file,
 64-bit Release artifacts in `build_windows_x64`, one can install the
 Development component into `C:\OdinAnalytics` with:
 
+[PDB]: https://learn.microsoft.com/en-us/windows/win32/debug/symbol-files
+
 ```shell
 cmake --install build_windows_x64 --prefix C:\OdinAnalytics --config Release --component Development
 ```
