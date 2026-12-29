@@ -232,8 +232,9 @@ OA install root:  C:\OdinAnalytics
 OA components:    Development, Runtime
 ```
 
-See the following [activation](#activation) section for details on "activating"
-an installation.
+See the [activation](#activation) section for details on "activating" an
+installation and the [development](#development) section for an example of Odin
+C++ development with CMake.
 
 ## Activation
 
@@ -254,3 +255,57 @@ binaries to be invoked directly as commands in a command shell.
 `oa-config` also provides the opposite `deactivate` sub-command that removes
 all Odin `bin` directories from the current user's `PATH` to ensure
 subsequently launched applications cannot locate any Odin DLLs.
+
+## Development
+
+> [!NOTE]
+>
+> The Development component is incomplete and provides only a few C++ headers
+> for downstream consumption.
+
+If the Development component is installed via `cmake --install`, Odin provides
+some C++ headers for downstream development and CMake `find_package` support.
+For example, in a `CMakeLists.txt`, one can do the following:
+
+```cmake
+find_package(OA 0.1.0 REQUIRED)
+```
+
+As usual, setting `OA_ROOT` or [`CMAKE_PREFIX_PATH`][CMAKE_PREFIX_PATH] can be
+used to locate an appropriate installation. Now, suppose we have a simple C++
+program that prints the string representation of a date object:
+
+[CMAKE_PREFIX_PATH]: https://cmake.org/cmake/help/latest/variable/CMAKE_PREFIX_PATH.html
+
+```cpp
+// date_test.cpp
+#include <cstdlib>
+#include <iostream>
+
+#include <oa/time/date.h>
+
+int main()
+{
+  oa::time::Date date{2024, 8, 5};
+  std::cout << date << std::endl;
+  return EXIT_SUCCESS;
+}
+```
+
+We can add the following to our `CMakeLists.txt` to compile, link, and add a
+[CTest] test for the `date_test` executable:
+
+```cmake
+add_executable(date_test date_test.cpp)
+target_link_libraries(date_test PRIVATE OA::oa_time)
+add_test(NAME date_test COMMAND date_test)
+```
+
+Currently, CMake is the only supported build system for C++ development. On
+Windows, it's recommended to ensure that Odin DLLs are correctly loaded at
+runtime by [activating](#activation) the Odin installation consumed by CMake,
+while on Linux, the typical methods of modifying a target's [rpath][rpath] or
+[`LD_LIBRARY_PATH`][ld.so.8] for the run-time linker should be used.
+
+[rpath]: https://en.wikipedia.org/wiki/Rpath
+[ld.so.8]: https://man7.org/linux/man-pages/man8/ld.so.8.html
