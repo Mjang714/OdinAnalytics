@@ -10,6 +10,7 @@
 
 #include <chrono>
 #include <compare>
+#include <cstddef>
 #include <iosfwd>
 #include <string>
 #include <string_view>
@@ -69,12 +70,28 @@ public:
 	 * where the `-` delimiter may be instead replaced with `:` or `/`. If the
 	 * given Gregorian date is invalid, an exception is thrown.
 	 *
-	 * @note This is slower than direct construction using a Julian day number
-	 *  because of the need for string parsing but is more user-friendly.
+	 * @note This is slower than direct construction from a Julian day number.
 	 *
 	 * @param ymd [Proleptic] Gregorian year, month, and day string
 	 */
-	explicit Date(std::string_view ymd);
+	Date(std::string_view ymd);
+
+	/**
+	 * Ctor.
+	 *
+	 * Construct a `Date` object from a Gregorian `YYYY-[M]M-[D]D` string,
+	 * where the `-` delimiter may be instead replaced with `:` or `/`. If the
+	 * given Gregorian date is invalid, an exception is thrown.
+	 *
+	 * This is a convenience overload for copy-initializing from a string
+	 * literal while disallowing copy-initialization from a `const char*`.
+	 *
+	 * @note This is slower than direct construction from a Julian day number.
+	 *
+	 * @param ymd [Proleptic] Gregorian year, month, and day string
+	 */
+	template <std::size_t N>
+	Date(const char (&ymd)[N]) : Date{std::string_view{ymd}} {}
 
 	/**
 	 * Ctor.
@@ -87,7 +104,7 @@ public:
 	 *
 	 * @param jdn Julian day number
 	 */
-	explicit constexpr Date(int jdn) noexcept : julian_{jdn} {}
+	constexpr Date(int jdn) noexcept : julian_{jdn} {}
 
 	/**
 	 * Ctor.
@@ -96,7 +113,7 @@ public:
 	 *
 	 * @param tp `std::chrono` system clock time point
 	 */
-	explicit Date(const time_point& tp);
+	Date(const time_point& tp);
 
 	/**
 	 * Converts a valid [proleptic] Gregorian date to a Julian day number.
