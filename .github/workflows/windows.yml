@@ -22,6 +22,8 @@ on:
       - "solutions/**"
       # README.md doesn't affect CMake build either
       - README.md
+      # linux.yml doesn't affect Windows build
+      - .github/workflows/linux.yml
   # run on manual request
   workflow_dispatch:
 
@@ -229,6 +231,21 @@ jobs:
             --prefix "${{ env.ODIN_INSTALL_ROOT }}" `
             --config Release `
             --component Development
+      # print installation info + activate
+      - name: Activation
+        run: ${{ env.ODIN_INSTALL_ROOT }}\bin\oa-config activate
+      # print installation info
+      # note: need to forcibly refresh PATH to ensure changes are picked up.
+      # CMD has the same issue as PowerShell Core but Window Terminal does *not*
+      # as it refreshes environment variables when new tabs are created
+      - name: Check Installation
+        run: |
+          # read PATH values from registry
+          $env:Path = `
+            [System.Environment]::GetEnvironmentVariable("Path", "Machine") + `
+            ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
+          # oa-config should now be locatable via PATH
+          oa-config info
       # run CPack to get the ZIP archive
       - name: Package
         id: cpack-package

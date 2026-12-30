@@ -96,6 +96,12 @@ To install Odin into a given install root, e.g. `/opt/OdinAnalytics`, use
 cmake --install build --prefix /opt/OdinAnalytics
 ```
 
+You can verify the installation by using the `oa-config` configuration tool:
+
+```bash
+/opt/OdinAnalytics/bin/oa-config info
+```
+
 See the corresponding section for details on
 [per-component installation](#per-component-installation).
 
@@ -147,8 +153,21 @@ To install the Odin x64 Release build to a given install root, e.g.
 cmake --install build_windows_x64 --prefix C:\OdinAnalytics --config Release
 ```
 
-See the corresponding section for details on
-[per-component installation](#per-component-installation).
+You can verify the installation by using the `oa-config` configuration tool:
+
+```shell
+C:\OdinAnalytics\bin\oa-config info
+```
+
+To "activate" the installation by modifying your user `PATH`, use:
+
+```shell
+C:\OdinAnalytics\bin\oa-config activate
+```
+
+See the corresponding sections for details on
+[per-component installation](#per-component-installation) and
+[activation](#activation).
 
 ## Per-Component Installation
 
@@ -171,10 +190,11 @@ Development | Optional add-on C++ development headers, CMake config files, etc.
 
 [cmake_install]: https://cmake.org/cmake/help/latest/manual/cmake.1.html#install-a-project
 
-The Runtime component is always required as it includes all Odin libraries,
-static data required by the libraries, and on Windows, the `oxl` Excel add-in.
-For example, after building 64-bit Release artifacts in `build_windows_x64`,
-one can install just the Runtime component into `C:\OdinAnalytics` with:
+The Runtime component is always required as it includes ``oa-config``, all Odin
+libraries, static data required by the libraries, and on Windows, the `oxl`
+Excel add-in. For example, after building 64-bit Release artifacts in
+`build_windows_x64`, one can install just the Runtime component into
+`C:\OdinAnalytics` with:
 
 ```shell
 cmake --install build_windows_x64 --prefix C:\OdinAnalytics --config Release --component Runtime
@@ -193,8 +213,48 @@ Development component into `C:\OdinAnalytics` with:
 cmake --install build_windows_x64 --prefix C:\OdinAnalytics --config Release --component Development
 ```
 
-See the section on [development](#development) for an example of Odin C++
-development with CMake.
+One can verify the installed components using the `info` sub-command provided
+by `oa-config`:
+
+```shell
+C:\OdinAnalytics\bin\oa-config info
+```
+
+For example, if both Development and Runtime components of a 64-bit Windows
+build were installed into `C:\OdinAnalytics`, the following might be printed to
+standard output by the `info` sub-command:
+
+```
+OA version:       0.1.0-8978b61
+OA architecture:  64-bit
+OA compiler ABI:  MSVC C++ ABI
+OA install root:  C:\OdinAnalytics
+OA components:    Development, Runtime
+```
+
+See the [activation](#activation) section for details on "activating" an Odin
+installation and the [development](#development) section for an example of Odin
+C++ development with CMake via `find_package` integration.
+
+## Activation
+
+On Windows, the `oa-config` configuration tool provides the `activate`
+sub-command that is used to "activate" either the installation the `oa-config`
+executable belongs to or another installation rooted elsewhere. "Activation"
+involves modifying the current user's `PATH` registry value so that the
+specified installation's `bin` directory is part of `PATH` while removing `bin`
+directories from other Odin installations to avoid conflicts. This facilitates
+use of the `oxl` XLL add-in from Excel, as after activation, Excel can be
+launched "normally" from the taskbar with the ability to appropriately locate
+any Odin DLLs required by `oxl` for its initial and subsequent loads.
+
+In general, this is a useful feature for integrating with GUI applications that
+may use Odin libraries, and enables the relevant `oa-config` and `oa-dumpver`
+binaries to be invoked directly as commands in a command shell.
+
+`oa-config` also provides the opposite `deactivate` sub-command that removes
+all Odin `bin` directories from the current user's `PATH` to ensure
+subsequently launched applications cannot locate any Odin DLLs.
 
 ## Development
 
@@ -241,4 +301,11 @@ target_link_libraries(date_test PRIVATE OA::oa_time)
 add_test(NAME date_test COMMAND date_test)
 ```
 
-Currently, CMake is the only supported build system for C++ development.
+Currently, CMake is the only supported build system for C++ development. On
+Windows, it's recommended to ensure that Odin DLLs are correctly loaded at
+runtime by [activating](#activation) the Odin installation consumed by CMake,
+while on Linux, the typical methods of modifying a target's [rpath][rpath] or
+[`LD_LIBRARY_PATH`][ld.so.8] for the run-time linker should be used.
+
+[rpath]: https://en.wikipedia.org/wiki/Rpath
+[ld.so.8]: https://man7.org/linux/man-pages/man8/ld.so.8.html
