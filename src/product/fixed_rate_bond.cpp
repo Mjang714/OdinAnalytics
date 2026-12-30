@@ -43,11 +43,6 @@ namespace oa::product
                 );
     }
 
-    ProductType FixedRateBond::Type() const noexcept
-    {
-        return m_prod_type;
-    }
-
     const std::vector<derived_time::CashflowStruct>& FixedRateBond::GetCfs() const
     {
         return m_cf_;

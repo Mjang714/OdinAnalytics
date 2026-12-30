@@ -18,7 +18,6 @@ namespace oa::product
     class OA_PRODUCT_API FixedRateBond : public ProductBase
     {
         public:
-            virtual ProductType Type() const noexcept override;
             //feel like we should bbuild some kind of product struct to carry some optional dates. Also not dealing with the cusip, isin, bbg id
             FixedRateBond(
                 const time::Date& start_date,

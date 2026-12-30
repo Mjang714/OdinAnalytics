@@ -12,4 +12,9 @@ namespace oa::product
     ProductBase::ProductBase(ProductType type) : m_prod_type(type)
     {
     }
+
+    ProductType ProductBase::Type() const noexcept
+    {
+        return m_prod_type;
+    }
 }

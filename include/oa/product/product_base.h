@@ -11,7 +11,7 @@ namespace oa::product
         public:
             virtual ~ProductBase() = default;
             // pure virtual function this must be implemented in every child class
-            virtual ProductType Type() const noexcept = 0;
+            ProductType Type() const noexcept;
             ProductBase();
             ProductBase(ProductType type);
         protected:
