@@ -22,6 +22,8 @@ on:
       - "solutions/**"
       # README.md doesn't affect CMake build either
       - README.md
+      # linux.yml doesn't affect Windows build
+      - .github/workflows/linux.yml
   # run on manual request
   workflow_dispatch:
 
@@ -229,6 +231,13 @@ jobs:
             --prefix "${{ env.ODIN_INSTALL_ROOT }}" `
             --config Release `
             --component Development
+      # print installation info + activate
+      - name: Activation
+        run: ${{ env.ODIN_INSTALL_ROOT }}\bin\oa-config activate
+      # print installation info
+      # note: should be picked up on PATH due to activate call
+      - name: Check Installation
+        run: oa-config info
       # run CPack to get the ZIP archive
       - name: Package
         id: cpack-package
