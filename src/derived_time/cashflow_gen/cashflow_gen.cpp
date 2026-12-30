@@ -174,7 +174,7 @@ CashflowGen::Options::calc_type() const
 }
 
 CashflowGen::Options&
-CashflowGen::Options::calc_type(CalcType type)	
+CashflowGen::Options::calc_type(CalcType type)
 {
 	calc_type_ = type;
 	return *this;
@@ -194,7 +194,7 @@ CashflowGen::Options::calc_type(CalcType type)
 	{
 		if(start_date > mat_date)
 			throw std::invalid_argument(
-#if OA_HAS_CPP20_FORMAT 
+#if OA_HAS_CPP20_FORMAT
 				std::format("{}:{} - Start date {} is before maturity date {}", std::string{OA_SOURCE_LOCATION()} , __func__, start_date.ToString(), mat_date.ToString())
 #else
 				std::string{OA_SOURCE_LOCATION()} + ":" +
@@ -204,8 +204,8 @@ CashflowGen::Options::calc_type(CalcType type)
 		std::vector<CashflowStruct> cashflows{};
 		std::vector<time::Date> unadjusted_start_dates{};
 		std::vector<time::Date> unadjusted_end_dates{};
-		auto time_length = reset_freq.GetValues().first;
-		auto tenor_enum = reset_freq.GetValues().second;
+		auto time_length = reset_freq.count();
+		auto tenor_enum = reset_freq.unit();
 
 		if (opts.date_direction() == DateDirection::kForward) {
 			auto curr_start_date = start_date;
@@ -267,7 +267,7 @@ CashflowGen::Options::calc_type(CalcType type)
 			// otherwise, adjust end date
 			else
 				cf.fixing_date = cf.end_date + opts.fix_adjustment();
-			
+
 			ComputeCoupon(cf, reset_freq, opts, day_count_rule);
 			// using emplace_back and std::move though not sure if it is necessary here
 			cashflows.emplace_back(std::move(cf));
@@ -305,7 +305,7 @@ CashflowGen::Options::calc_type(CalcType type)
 		std::vector<oa::time::Date>& unadjusted_start_dates,
 		std::vector<oa::time::Date>& unadjusted_end_dates,
 		const Options& opts
-	) 
+	)
 	{
 		// stub adjustment logic
 		// TODO: handle invalid combinations of stub type + date direction
@@ -356,8 +356,8 @@ CashflowGen::Options::calc_type(CalcType type)
 	}
 
 	void CashflowGen::ComputeCoupon(
-		CashflowStruct& cf, 
-		const time::Tenor& reset_freq, 
+		CashflowStruct& cf,
+		const time::Tenor& reset_freq,
 		const Options& opts,
 		const time::DayCountRule day_count_rule
 	)
@@ -381,7 +381,7 @@ CashflowGen::Options::calc_type(CalcType type)
 		}
 	}
 
-	
+
 
 	double CashflowGen::ComputeUSTStreetConvCoupon(
 		const CashflowStruct& cf,
@@ -389,18 +389,18 @@ CashflowGen::Options::calc_type(CalcType type)
 		const time::DayCountRule day_count_rule
 	)
 	{
-		switch(reset_freq.GetValues().second)
+		switch(reset_freq.unit())
 		{
 		case time::Tenors::kYears:
-			return cf.notional * cf.rate * reset_freq.GetValues().first;
+			return cf.notional * cf.rate * reset_freq.count();
 		case time::Tenors::kMonths:
 			//the idea here is to compute the monthly and multiply b the numer of months for cases like 18M coupons
-			return cf.notional * cf.rate * (1.0 / 12.0) * reset_freq.GetValues().first;
+			return cf.notional * cf.rate * (1.0 / 12.0) * reset_freq.count();
 		case time::Tenors::kWeeks:
 			//the idea here is to compute the weekly and multiply b the numer of weeks for cases like 10W coupons
-			return cf.notional * cf.rate * (1.0 / 52.0) * reset_freq.GetValues().first;
+			return cf.notional * cf.rate * (1.0 / 52.0) * reset_freq.count();
 		case time::Tenors::kDays:
-			return cf.notional * cf.rate * (1.0 /  CashflowGen::DayCountDenominator(day_count_rule, cf.fixing_date.IsLeap())) * reset_freq.GetValues().first;
+			return cf.notional * cf.rate * (1.0 /  CashflowGen::DayCountDenominator(day_count_rule, cf.fixing_date.IsLeap())) * reset_freq.count();
 		default:
 			throw std::invalid_argument("Invalid calculation type for UST street convention");
 		}
@@ -425,7 +425,4 @@ CashflowGen::Options::calc_type(CalcType type)
 		}
 	}
 
-	
-
 }  // namespace oa::derived_time
-		

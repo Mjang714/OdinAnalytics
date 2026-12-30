@@ -188,7 +188,7 @@ namespace
 					for (auto& cf : cash_flows) {
 						cf.days = day_count->DayCount(cf.start_date, cf.end_date);
 						cf.day_count_fraction = day_count->YearFraction(cf.start_date, cf.end_date);
-						cf.cashflow_amount = cf.notional * cf.rate * (1.0/12.0) * frequency.GetValues().first;
+						cf.cashflow_amount = cf.notional * cf.rate * (1.0/12.0) * frequency.count();
 						if (date_formula_pay.has_value())
 						{
 							cf.payment_date = date_formula_pay.value().Adjust(cf.end_date);
@@ -199,7 +199,7 @@ namespace
 						}
 					}
 					cash_flows.back().cashflow_amount = cash_flows.back().notional; //principal repayment
-				}	
+				}
 
 			virtual void SetUp() override
 			{
@@ -401,7 +401,7 @@ namespace
 	TEST_F(CashflowGenBaseTest, CreateFixedCashflowsCalctype1)
 	{
 		PopulateFixedCashflowsCalType1(
-			fixed_cf_fix_pay_adj, 
+			fixed_cf_fix_pay_adj,
 			frequency,
 			day_cnt_rule,
 			oa::derived_time::BusinessDateFormula(biz_pay_days, pay_calendar),
