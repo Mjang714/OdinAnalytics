@@ -86,20 +86,6 @@ public:
 	 */
 	Tenor(int count, Tenors unit) noexcept;
 
-	// TODO: deprecate in favor of unary negation
-	/// <summary>
-	/// flips the sign of the tenor
-	/// </summary>
-	/// <returns>New Tenor object withteh sign flipped</returns>
-	Tenor FlipSign() const;
-
-	// TODO: deprecate in favor of just using count() and unit()
-	/// <summary>
-	/// returns a pair that is the integer and the unit of time a char
-	/// </summary>
-	/// <returns>a pair where the first length and the second argument is lenght as a Enum</returns>
-	std::pair<int, Tenors> GetValues() const;
-
 	/**
 	 * Return the number of units represented by the tenor.
 	 */

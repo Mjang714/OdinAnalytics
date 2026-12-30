@@ -85,17 +85,6 @@ Tenor::Tenor(int count, Tenors unit) noexcept
   : m_number_{count}, m_time_unit_{unit}
 {}
 
-Tenor Tenor::FlipSign() const
-{
-	// note: old implementation used the std::string ctor which is inefficient
-	return {-count(), unit()};
-}
-
-std::pair<int, Tenors>Tenor::GetValues() const
-{
-	return {m_number_, m_time_unit_};
-}
-
 int
 Tenor::count() const noexcept
 {
