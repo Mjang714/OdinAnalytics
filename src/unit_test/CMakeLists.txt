@@ -15,6 +15,7 @@ add_executable(
     fixed_string_test.cpp
     helpers/business_logic_check_test.cpp
     helpers/enum_test.cpp
+    product/fixed_rate_bond_test.cpp
     static_data_cache/static_data_cache_test.cpp
     string_test.cpp
     tenor_test.cpp
@@ -60,6 +61,7 @@ target_link_libraries(
         oa_dao
         oa_derived_time
         oa_helpers
+        oa_product
         oa_static_data_cache
         oa_time
 )
