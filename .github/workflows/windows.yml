@@ -235,9 +235,17 @@ jobs:
       - name: Activation
         run: ${{ env.ODIN_INSTALL_ROOT }}\bin\oa-config activate
       # print installation info
-      # note: should be picked up on PATH due to activate call
+      # note: need to forcibly refresh PATH to ensure changes are picked up.
+      # CMD has the same issue as PowerShell Core but Window Terminal does *not*
+      # as it refreshes environment variables when new tabs are created
       - name: Check Installation
-        run: oa-config info
+        run: |
+          # read PATH values from registry
+          $env:Path = `
+            [System.Environment]::GetEnvironmentVariable("Path", "Machine") + `
+            ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
+          # oa-config should now be locatable via PATH
+          oa-config info
       # run CPack to get the ZIP archive
       - name: Package
         id: cpack-package
