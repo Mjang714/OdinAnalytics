@@ -88,6 +88,8 @@ public:
 	 *
 	 * @note This is slower than direct construction from a Julian day number.
 	 *
+	 * @tparam N Size of string literal including `'\0'`
+	 *
 	 * @param ymd [Proleptic] Gregorian year, month, and day string
 	 */
 	template <std::size_t N>
