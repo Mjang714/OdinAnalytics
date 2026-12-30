@@ -10,11 +10,14 @@
 #include <FRAMEWRK.H>  // include after XLCALL.H
 
 #include <string>
+
+// TODO: clean up includes
 #include "helpers/utils.h"
-#include "time/date.h"
 #include "xloper_converter.h"
 #include "xl_dictionary.h"
 #include "oa/ctti.h"
+#include "oa/time/date.h"
+#include "oa/time/tenor.h"
 
 // FIXME: register/unregister functions take fixed-size arrays and don't allow
 // for more flexible specification of the registration inputs
@@ -37,7 +40,7 @@ namespace oxl::util
 		template <typename T>
 		[[noreturn]] oa::time::Date operator()(const T& /* val */) const
 		{
-			throw std::invalid_argument(std::format("{}:{}: Invalid date was given please check the date input", 
+			throw std::invalid_argument(std::format("{}:{}: Invalid date was given please check the date input",
 				OA_SOURCE_LOCATION(),
 				__func__
 			));
@@ -94,14 +97,14 @@ namespace oxl::xl_api
 	}
 
 	/// @brief a simple function to convert a date object to an excel date double date representation
-	/// @param date 
+	/// @param date
 	/// @return double representation of the date that excel can understand
 	inline double ToExcelDate(const oa::time::Date& date)
 	{
 		return static_cast<double>(date.GetJulian() - oa::time::Date::kXlJulianOffSet);
 
 	}
-	
+
 	/// @brief a simple function to convert an excel date double representation to a date object
 	/// @param excel_date double representation of the date that excel can understand
 	/// @return odin date object
@@ -114,17 +117,17 @@ namespace oxl::xl_api
 		case xltypeStr:
 			return oa::time::Date(XLoperObj::LPXloperToStr(date));
 		default:
-			throw std::invalid_argument(std::format("{}:{}: Invalid date was given please check the date input", 
+			throw std::invalid_argument(std::format("{}:{}: Invalid date was given please check the date input",
 				OA_SOURCE_LOCATION(),
 				__func__
 			));
 		}
-		
+
 	}
 
 	/// @brief This function takes in and excel date and converts it to julian integer date representation
-	/// @param date 
-	/// @return 
+	/// @param date
+	/// @return
 	inline int XloperToJulianInt(const xloper12* date) {
 		int julian_date = oa::time::Date::kXlJulianOffSet;
 		switch(date->xltype)
@@ -136,7 +139,7 @@ namespace oxl::xl_api
 			julian_date += oa::time::Date(XLoperObj::LPXloperToStr(date)).GetJulian();
 			break;
 		default:
-			throw std::invalid_argument(std::format("{}:{}: Invalid date was given please check the date input", 
+			throw std::invalid_argument(std::format("{}:{}: Invalid date was given please check the date input",
 				OA_SOURCE_LOCATION(),
 				__func__
 			));
@@ -156,9 +159,10 @@ namespace oxl::xl_api
 	{
 		if (auto val = std::get_if<std::string>(&dict["Mat_Date"]))
 		{
-			return ToDateObj(dict["Start_Date"]) + *val;
+			return ToDateObj(dict["Start_Date"]) + oa::time::Tenor{*val};
 		}
 		return ToDateObj(dict["Mat_Date"]);
 	}
 }
+
 #endif // !XL_UTILS_H_
