@@ -3,9 +3,9 @@
 #include <cctype>
 #include <cstddef>
 #include <ostream>
-#include <string>
+#include <string_view>
 
-#include "helpers/utils.h"
+#include "oa/string.h"
 
 namespace oa {
 namespace time {
@@ -46,16 +46,39 @@ Tenor::GroupLess::operator()(const Tenor& a, const Tenor& b) const noexcept
 // Tenor                                                                      //
 ////////////////////////////////////////////////////////////////////////////////
 
-// TODO: clean this function up later
-Tenor::Tenor(const std::string& input_string)
+Tenor::Tenor(std::string_view str)
 {
-	if (oa::utils::CheckTenorStr(input_string))
-	{
-		m_number_ = std::stoi(input_string.substr(0, input_string.size() - 1));
-		m_time_unit_ = oa::utils::ValueToEnum<time::Tenors>(std::toupper(input_string.back()));
+	// cannot be empty
+	if (str.empty())
+		throw std::runtime_error{"input string cannot be empty"};
+	// iterator
+	auto it = str.begin();
+	// set sign
+	m_number_ = (*it == '-') ? (it++, -1) : 1;
+	// collect digits + check for nonzero count
+	auto end = it;
+	while (end != str.end() && is_digit(*end))
+		end++;
+	if (it == end)
+		throw std::runtime_error{"input string missing count"};
+	// convert range, update count, reset it
+	m_number_ *= to<int>(it, end, unsafe);
+	it = end;
+	// set unit if valid
+	if (it == str.end())
+		throw std::runtime_error{"input string missing unit"};
+	if (*it == 'D' || *it == 'W' || *it == 'M' || *it == 'Y')
+		m_time_unit_ = Tenors{*it};
+	else if (*it == 'd' || *it == 'w' || *it == 'm' || *it == 'y')
+		m_time_unit_ = Tenors{*it - 32};       // 'a' - 'A' is 32
+	else {
+		char msg[] = "invalid time unit '-'";
+		msg[sizeof msg - 3] = *it;             // extra -1 for '\0'
+		throw std::runtime_error{msg};
 	}
-	else
-		throw "Invalid tenor type please check your input of " + input_string;
+	// error if additional characters
+	if (++it != str.end())
+		throw std::runtime_error{"input string contains additional characters"};
 }
 
 Tenor::Tenor(int count, Tenors unit) noexcept

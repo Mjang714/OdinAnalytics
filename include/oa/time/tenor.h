@@ -10,7 +10,7 @@
 
 #include <cstddef>
 #include <iosfwd>
-#include <string>
+#include <string_view>
 
 #include "oa/dllexport.h"
 #include "oa/time/enums.h"
@@ -53,11 +53,28 @@ public:
 	 * Construct from a valid tenor string like `"3w"`. The case of the given
 	 * time unit can be lower or upper case, i.e. `"3W"` is also allowed.
 	 *
-	 * @todo Should use `string_view` to avoid needing to create a string.
+	 * @note Prefer `Tenor(int, Tenors)` for better performance if appropriate.
 	 *
 	 * @param str Tenor string, e.g. `"2y"` or `"2Y"`
 	 */
-	Tenor(const std::string& str);
+	Tenor(std::string_view str);
+
+	/**
+	 * Ctor.
+	 *
+	 * Construct from a valid tenor string literal like `"3w"`. The case of the
+	 * given time unit can be lower or upper case, i.e. `"3W"` is also allowed.
+	 * This is a convenience overload for copy-initializing from a string
+	 * literal with enabling copy-initialization from a `const char*`.
+	 *
+	 * @note Prefer `Tenor(int, Tenors)` for better performance if appropriate.
+	 *
+	 * @tparam N Size of string literal including `'\0'`
+	 *
+	 * @param str Tenor string, e.g. `"2y"` or `"2Y"`
+	 */
+	template <std::size_t N>
+	Tenor(const char (&str)[N]) : Tenor{std::string_view{str}} {}
 
 	/**
 	 * Ctor.
